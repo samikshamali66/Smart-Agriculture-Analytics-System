@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Agri | Crop Prediction</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+
+--primary:#4CAF50;
+--dark:#1b4332;
+--light:#81c784;
+--white:#ffffff;
+--text:#1f2937;
+--shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+/* ===== Background ===== */
+
+body{
+
+background:
+linear-gradient(rgba(20,45,20,.60),rgba(20,45,20,.60)),
+url("https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1800&q=80");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+
+color:var(--text);
+
+}
+
+/* ===== Navbar ===== */
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+
+width:100%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 8%;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:bold;
+color:white;
+
+}
+
+.logo span{
+
+color:#9cff9e;
+
+}
+
+nav{
+
+display:flex;
+gap:18px;
+
+}
+
+nav a{
+
+text-decoration:none;
+color:white;
+font-size:16px;
+font-weight:600;
+
+padding:10px 18px;
+
+border-radius:30px;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+background:#4CAF50;
+
+}
+
+.active{
+
+background:#4CAF50;
+
+}
+
+/* ===== Main ===== */
+
+.container{
+
+width:90%;
+max-width:1300px;
+
+margin:130px auto 40px;
+
+display:grid;
+
+grid-template-columns:2fr 1fr;
+
+gap:30px;
+
+}
+
+/* ===== Card ===== */
+
+.card{
+
+background:rgba(255,255,255,.92);
+
+backdrop-filter:blur(18px);
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:var(--shadow);
+
+}
+
+.card h1{
+
+color:#1b4332;
+
+font-size:38px;
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+font-size:18px;
+
+color:#555;
+
+line-height:1.8;
+
+margin-bottom:30px;
+
+}
+
+/* ===== Form ===== */
+
+.form-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+}
+
+.form-group{
+
+display:flex;
+flex-direction:column;
+
+}
+
+.form-group label{
+
+font-weight:bold;
+
+color:#1b4332;
+
+margin-bottom:8px;
+
+}
+
+.form-group input{
+
+padding:15px;
+
+border:1px solid #ccc;
+
+border-radius:12px;
+
+font-size:16px;
+
+outline:none;
+
+transition:.3s;
+
+}
+
+.form-group input:focus{
+
+border-color:#4CAF50;
+
+box-shadow:0 0 12px rgba(76,175,80,.3);
+
+}
+
+.predict-btn{
+
+margin-top:30px;
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:14px;
+
+background:linear-gradient(135deg,#4CAF50,#1b4332);
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.predict-btn:hover{
+
+transform:translateY(-3px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🌾 <span>Smart Agri</span>
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="crop.html" class="active">Crop</a>
+
+<a href="fertilizer.html">Fertilizer</a>
+
+<a href="disease.html">Disease</a>
+
+<a href="profile.html">Profile</a>
+
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🌾 AI Crop Prediction</h1>
+
+<p>
+
+Enter the soil nutrient values and environmental conditions.
+Our AI model predicts the most suitable crop for your farm.
+
+</p>
+
+<form id="cropForm">
+
+<div class="form-grid">
+                <div class="form-group">
+                    <label>🌱 Nitrogen (N)</label>
+                    <input type="number" id="nitrogen" placeholder="Enter Nitrogen Value" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🧪 Phosphorus (P)</label>
+                    <input type="number" id="phosphorus" placeholder="Enter Phosphorus Value" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🌿 Potassium (K)</label>
+                    <input type="number" id="potassium" placeholder="Enter Potassium Value" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🌡 Temperature (°C)</label>
+                    <input type="number" step="0.1" id="temperature" placeholder="Enter Temperature" required>
+                </div>
+
+                <div class="form-group">
+                    <label>💧 Humidity (%)</label>
+                    <input type="number" step="0.1" id="humidity" placeholder="Enter Humidity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🧫 Soil pH</label>
+                    <input type="number" step="0.1" id="soilph" placeholder="Enter Soil pH" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                🔍 Predict Crop
+            </button>
+
+        </form>
+
+        <div class="result" id="resultBox" style="display:none; margin-top:30px; padding:25px; background:#f4fff4; border-left:6px solid #4CAF50; border-radius:15px;">
+
+            <h2 style="color:#1b4332;">🌾 Prediction Result</h2>
+
+            <p><b>Recommended Crop :</b> <span id="cropResult">--</span></p>
+
+            <p><b>Confidence :</b> <span id="confidence">98%</span></p>
+
+            <p><b>Estimated Yield :</b> <span id="yield">5.8 Ton/Hectare</span></p>
+
+            <p>
+                <b>Status :</b>
+                <span style="color:green;font-weight:bold;">
+                    Suitable for Cultivation
+                </span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Sidebar -->
+
+    <div class="card">
+
+        <h2 style="color:#1b4332;margin-bottom:20px;">
+            📊 Soil Information
+        </h2>
+
+        <p><b>🌱 Nitrogen</b> : Plant Growth</p>
+        <hr><br>
+
+        <p><b>🧪 Phosphorus</b> : Root Development</p>
+        <hr><br>
+
+        <p><b>🌿 Potassium</b> : Crop Quality</p>
+        <hr><br>
+
+        <p><b>🌡 Temperature</b> : Climate Condition</p>
+        <hr><br>
+
+        <p><b>💧 Humidity</b> : Moisture Level</p>
+        <hr><br>
+
+        <p><b>🧫 Soil pH</b> : Soil Acidity</p>
+
+    </div>
+
+</div>
+<script>
+
+document.getElementById("cropForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+
+let n = document.getElementById("nitrogen").value;
+let p = document.getElementById("phosphorus").value;
+let k = document.getElementById("potassium").value;
+let temp = document.getElementById("temperature").value;
+let humidity = document.getElementById("humidity").value;
+let ph = document.getElementById("soilph").value;
+
+
+
+let crop="";
+
+
+// Simple AI Logic Simulation
+
+if(temp>25 && humidity>60 && ph>=5.5 && ph<=7){
+    crop="Rice 🌾";
+}
+
+else if(temp>20 && temp<30 && humidity<60){
+    crop="Wheat 🌿";
+}
+
+else if(k>50 && ph>6){
+    crop="Cotton 🌱";
+}
+
+else if(n>80){
+    crop="Maize 🌽";
+}
+
+else{
+    crop="Sugarcane 🍬";
+}
+
+
+
+document.getElementById("cropResult").innerHTML=crop;
+
+
+document.getElementById("resultBox").style.display="block";
+
+
+
+});
+
+</script>
+
+
+</body>
+
+</html>

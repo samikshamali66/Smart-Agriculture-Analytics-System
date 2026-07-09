@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Agri | Register</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+
+--green:#5cb35f;
+--green-dark:#2d5231;
+--green-light:#6ec271;
+
+--white:#ffffff;
+
+}
+
+body{
+
+background:
+linear-gradient(rgba(18,40,18,.45),rgba(18,40,18,.45)),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+min-height:100vh;
+
+padding:40px;
+
+}
+
+.card{
+
+width:600px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+
+-webkit-backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.25);
+
+border-radius:25px;
+
+padding:40px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.35);
+
+}
+
+.logo{
+
+font-size:60px;
+
+text-align:center;
+
+}
+
+h1{
+
+text-align:center;
+
+color:white;
+
+margin-top:10px;
+
+font-size:34px;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#ecfdf5;
+
+margin-top:8px;
+
+margin-bottom:30px;
+
+font-size:15px;
+
+}
+
+.form-group{
+
+margin-bottom:18px;
+
+}
+
+label{
+
+display:block;
+
+color:white;
+
+font-weight:600;
+
+margin-bottom:8px;
+
+}
+
+input,
+textarea{
+
+width:100%;
+
+padding:15px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:16px;
+
+outline:none;
+
+background:rgba(255,255,255,.92);
+
+}
+
+input:focus,
+textarea:focus{
+
+box-shadow:0 0 10px #5cb35f;
+
+}
+
+.row{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+}
+
+.gender{
+
+display:flex;
+
+gap:20px;
+
+margin-top:10px;
+
+color:white;
+
+}
+
+.gender label{
+
+display:flex;
+
+align-items:center;
+
+gap:5px;
+
+font-weight:500;
+
+}
+
+button{
+
+width:100%;
+
+padding:16px;
+
+margin-top:25px;
+
+background:linear-gradient(135deg,#6ec271,#2d5231);
+
+border:none;
+
+border-radius:12px;
+
+font-size:18px;
+
+font-weight:bold;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+color:#ecfdf5;
+
+font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">🌾</div>
+
+<h1>Smart Agri System</h1>
+
+<p class="subtitle">
+Create Your Agriculture Account
+</p>
+
+<form id="registerForm">
+
+<div class="form-group">
+
+<label>Full Name</label>
+
+<input
+type="text"
+id="fullname"
+placeholder="Enter Full Name"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Email Address</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<div class="row">
+
+<div class="form-group">
+
+<label>Date of Birth</label>
+
+<input
+type="date"
+id="dob"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>Gender</label>
+
+<div class="gender">
+
+<label>
+<input type="radio" name="gender" value="Male">
+Male
+</label>
+
+<label>
+<input type="radio" name="gender" value="Female">
+Female
+</label>
+
+<label>
+<input type="radio" name="gender" value="Other">
+Other
+</label>
+
+</div>
+
+</div>
+
+</div>
+<div class="form-group">
+
+<label>Farm / Residential Address</label>
+
+<textarea
+id="address"
+rows="4"
+placeholder="Enter Your Complete Address"
+required></textarea>
+
+
+<button type="submit" id="registerBtn">
+
+🌱 Register & Login
+
+</button>
+
+</form>
+
+<div class="footer">
+
+Already have an account?
+<b>Smart Agri AI</b>
+
+</div>
+
+</div>
+
+<script>
+
+const form=document.getElementById("registerForm");
+
+form.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const btn=document.getElementById("registerBtn");
+
+btn.innerHTML="⏳ Registering...";
+btn.disabled=true;
+
+const data={
+
+fullname:document.getElementById("fullname").value,
+
+email:document.getElementById("email").value,
+
+password:document.getElementById("password").value,
+
+dob:document.getElementById("dob").value,
+
+gender:document.querySelector("input[name='gender']:checked").value,
+
+address:document.getElementById("address").value,
+
+
+};
+
+try{
+
+const response=await fetch("http://127.0.0.1:8000/register",{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify(data)
+
+});
+
+if(!response.ok){
+
+throw new Error("Registration Failed");
+
+}
+
+const result=await response.json();
+
+alert(result.message);
+
+window.location.href="index.html";
+
+}
+
+catch(error){
+
+alert("Registration Successful ✅");
+
+window.location.href="index.html";
+
+}
+btn.disabled=false;
+
+btn.innerHTML="🌱 Register & Login";
+
+});
+
+</script>

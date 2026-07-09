@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision AI | Crop Yield Forecasting</title>
+
+<style>
+
+:root{
+
+--dark:#1f4d2b;
+--green:#4caf50;
+--light:#eaf7ea;
+--card:rgba(255,255,255,0.92);
+--text:#18351d;
+
+}
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(
+rgba(20,60,20,0.55),
+rgba(20,60,20,0.35)
+),
+url("https://images.unsplash.com/photo-1500382017468-9049fed747ef")
+center/cover fixed;
+
+color:var(--text);
+
+}
+
+
+/* NAVBAR */
+
+nav{
+
+height:80px;
+
+background:rgba(255,255,255,0.85);
+
+backdrop-filter:blur(12px);
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 50px;
+
+position:sticky;
+
+top:0;
+
+z-index:100;
+
+}
+
+
+.logo{
+
+font-size:28px;
+
+font-weight:800;
+
+color:var(--dark);
+
+}
+
+
+nav ul{
+
+display:flex;
+
+gap:25px;
+
+list-style:none;
+
+}
+
+
+nav ul li a{
+
+text-decoration:none;
+
+color:#355d3a;
+
+font-weight:600;
+
+padding:10px 18px;
+
+border-radius:25px;
+
+}
+
+
+nav ul li a:hover,
+.active{
+
+background:#4caf50;
+
+color:white;
+
+}
+
+
+
+/* MAIN */
+
+.container{
+
+
+width:90%;
+
+max-width:1300px;
+
+margin:50px auto;
+
+display:grid;
+
+grid-template-columns:1.3fr 1fr;
+
+gap:35px;
+
+
+}
+
+
+
+/* CARD */
+
+
+.card{
+
+background:var(--card);
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+
+}
+
+
+
+h1{
+
+color:var(--dark);
+
+font-size:34px;
+
+margin-bottom:10px;
+
+}
+
+
+.subtitle{
+
+color:#557559;
+
+margin-bottom:30px;
+
+}
+
+
+
+/* INPUT */
+
+
+label{
+
+font-weight:700;
+
+display:block;
+
+margin-top:18px;
+
+}
+
+
+input{
+
+
+width:100%;
+
+padding:15px;
+
+margin-top:8px;
+
+border-radius:12px;
+
+border:1px solid #b7d8bb;
+
+font-size:16px;
+
+}
+
+
+
+button{
+
+
+width:100%;
+
+margin-top:30px;
+
+padding:16px;
+
+border:none;
+
+border-radius:15px;
+
+background:
+linear-gradient(135deg,#4caf50,#1f4d2b);
+
+color:white;
+
+font-size:18px;
+
+font-weight:700;
+
+cursor:pointer;
+
+
+}
+
+
+
+button:hover{
+
+transform:translateY(-2px);
+
+}
+
+
+
+/* RESULT */
+
+
+.result{
+
+
+display:none;
+
+margin-top:30px;
+
+padding:25px;
+
+background:#f1faf1;
+
+border-left:6px solid #4caf50;
+
+border-radius:15px;
+
+}
+
+
+.result h3{
+
+color:#1f4d2b;
+
+}
+
+
+
+.value{
+
+font-size:25px;
+
+font-weight:800;
+
+color:#1f4d2b;
+
+}
+
+
+
+/* SIDE */
+
+
+.side-card{
+
+background:rgba(255,255,255,.92);
+
+padding:30px;
+
+border-radius:25px;
+
+box-shadow:0 15px 30px #0002;
+
+margin-bottom:25px;
+
+}
+
+
+.side-card h2{
+
+color:#1f4d2b;
+
+}
+
+
+
+.data{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:15px 0;
+
+border-bottom:1px dashed #ccc;
+
+}
+
+
+
+.tag{
+
+background:#e0f2e0;
+
+padding:5px 12px;
+
+border-radius:20px;
+
+font-weight:bold;
+
+}
+
+
+
+/* FOOTER */
+
+
+footer{
+
+background:#1f4d2b;
+
+color:white;
+
+padding:20px;
+
+text-align:center;
+
+margin-top:50px;
+
+}
+
+
+
+@media(max-width:900px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo">
+🌱 AgriVision AI
+</div>
+
+
+<ul>
+
+<li><a href="home.html">Dashboard</a></li>
+
+<li><a class="active">Crop Analytics</a></li>
+
+<li><a href="fertilizer.html">Fertilizer</a></li>
+
+<li><a href="disease.html">Disease</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+</ul>
+
+</nav>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h1>
+🌾 Predictive Crop & Yield Intelligence
+</h1>
+
+
+<p class="subtitle">
+AI based crop recommendation using soil, rainfall and temperature dataset.
+</p>
+
+
+
+<form id="cropForm">
+
+
+<label>
+Soil pH
+</label>
+
+<input 
+type="number"
+id="ph"
+step="0.1"
+placeholder="Example 6.5"
+required>
+
+
+
+<label>
+Rainfall (mm)
+</label>
+
+<input
+type="number"
+id="rainfall"
+placeholder="Example 1200"
+required>
+
+
+
+<label>
+Temperature °C
+</label>
+
+<input
+type="number"
+id="temperature"
+step="0.1"
+placeholder="Example 27"
+required>
+
+
+
+<button>
+
+Analyze Crop Prediction
+
+</button>
+
+
+</form>
+
+
+
+
+<div class="result" id="result">
+
+
+<h3>
+AI Prediction Result
+</h3>
+
+
+<p>
+Recommended Crop:
+</p>
+
+
+<div class="value" id="crop">
+---
+</div>
+
+
+<br>
+
+
+<p>
+Expected Yield:
+</p>
+
+
+<div class="value">
+
+<span id="yield">
+0
+</span>
+ Tons / Hectare
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+<div class="side-card">
+
+<h2>
+📊 Field Intelligence
+</h2>
+
+
+<div class="data">
+
+<span>Soil Quality</span>
+
+<span class="tag">
+AI Analysis
+</span>
+
+</div>
+
+
+<div class="data">
+
+<span>Weather Data</span>
+
+<span class="tag">
+Live Ready
+</span>
+
+</div>
+
+
+<div class="data">
+
+<span>Yield Accuracy</span>
+
+<span class="tag">
+92%
+</span>
+
+</div>
+
+
+<div class="data">
+
+<span>Model Status</span>
+
+<span class="tag">
+Active
+</span>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="side-card">
+
+
+<h2>
+🌱 AI Recommendation
+</h2>
+
+
+<p style="margin-top:15px;line-height:1.7;color:#557559">
+
+AgriVision AI analyzes soil properties,
+rainfall pattern and temperature conditions
+to suggest the most suitable crop with
+expected production estimation.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<footer>
+
+© 2026 AgriVision AI | Smart Agriculture Intelligence System 🌾
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+document.getElementById("cropForm")
+.addEventListener("submit",function(e){
+
+
+e.preventDefault();
+
+
+
+let ph =
+parseFloat(document.getElementById("ph").value);
+
+
+let rainfall =
+parseFloat(document.getElementById("rainfall").value);
+
+
+let temp =
+parseFloat(document.getElementById("temperature").value);
+
+
+
+let crop="";
+
+let yieldValue=0;
+
+
+
+// AI Logic Simulation
+
+
+if(ph>=6 && ph<=7.5 && rainfall>=1000 && temp>=25){
+
+crop="Rice 🌾";
+
+yieldValue="5.8";
+
+}
+
+
+else if(ph>=6 && rainfall>=500 && temp>=20){
+
+crop="Wheat 🌿";
+
+yieldValue="4.5";
+
+}
+
+
+else if(ph>=5.5 && rainfall>=400 && temp>=28){
+
+crop="Cotton 🌱";
+
+yieldValue="3.2";
+
+}
+
+
+else if(rainfall<400){
+
+crop="Millet 🌾";
+
+yieldValue="2.8";
+
+}
+
+
+else{
+
+crop="Maize 🌽";
+
+yieldValue="4.0";
+
+}
+
+
+
+
+document.getElementById("crop")
+.innerHTML=crop;
+
+
+document.getElementById("yield")
+.innerHTML=yieldValue;
+
+
+
+document.getElementById("result")
+.style.display="block";
+
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

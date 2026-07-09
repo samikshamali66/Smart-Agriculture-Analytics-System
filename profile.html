@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision AI | Farmer Login</title>
+
+
+<style>
+
+body{
+
+margin:0;
+font-family:'Segoe UI',sans-serif;
+
+background:
+
+linear-gradient(
+rgba(30,80,30,0.5),
+rgba(30,80,30,0.5)
+),
+
+url("https://images.unsplash.com/photo-1500382017468-9049fed747ef")
+
+center/cover fixed;
+
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+.login-box{
+
+background:white;
+
+width:380px;
+
+padding:35px;
+
+border-radius:25px;
+
+box-shadow:0 20px 40px #0004;
+
+}
+
+
+h1{
+
+text-align:center;
+
+color:#2d5231;
+
+}
+
+
+
+label{
+
+font-weight:bold;
+
+display:block;
+
+margin-top:15px;
+
+color:#355d3a;
+
+}
+
+
+
+input,
+select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:8px;
+
+border-radius:10px;
+
+border:1px solid #b7d8bb;
+
+font-size:15px;
+
+}
+
+
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:15px;
+
+background:linear-gradient(
+135deg,
+#5cb35f,
+#2d5231
+);
+
+color:white;
+
+font-size:17px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+transform:translateY(-2px);
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-box">
+
+
+<h1>
+🌾 AgriVision AI
+</h1>
+
+
+<label>
+Farmer Name
+</label>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+
+
+<label>
+Email
+</label>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+
+
+<label>
+Date of Birth
+</label>
+
+<input type="date" id="dob">
+
+
+
+<label>
+Gender
+</label>
+
+<select id="gender">
+
+<option>Male</option>
+
+<option>Female</option>
+
+<option>Other</option>
+
+</select>
+
+
+
+
+<label>
+Address
+</label>
+
+<input type="text" id="address" placeholder="Enter Address">
+
+
+
+
+
+<button onclick="saveProfile()">
+
+Login / Continue
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+function saveProfile(){
+
+
+let name=document.getElementById("name").value;
+
+let email=document.getElementById("email").value;
+
+let dob=document.getElementById("dob").value;
+
+let gender=document.getElementById("gender").value;
+
+let address=document.getElementById("address").value;
+
+
+
+localStorage.setItem("farmerName",name);
+
+localStorage.setItem("farmerEmail",email);
+
+localStorage.setItem("farmerDOB",dob);
+
+localStorage.setItem("farmerGender",gender);
+
+localStorage.setItem("farmerAddress",address);
+
+
+
+window.location.href="profile.html";
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgriVision AI | Crop Disease Prediction</title>
+
+
+<style>
+
+:root{
+
+--dark:#1f4d2b;
+--green:#5cb35f;
+--light:#f1f8f3;
+--text:#18351d;
+
+}
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+
+}
+
+
+
+/* BODY */
+
+body{
+
+background:
+
+linear-gradient(
+rgba(25,65,25,0.55),
+rgba(25,65,25,0.45)
+),
+
+url("https://images.unsplash.com/photo-1500382017468-9049fed747ef")
+
+center/cover fixed;
+
+
+min-height:100vh;
+
+color:var(--text);
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+
+
+
+/* NAVBAR */
+
+
+nav{
+
+
+height:80px;
+
+background:rgba(255,255,255,.85);
+
+backdrop-filter:blur(15px);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 50px;
+
+position:sticky;
+
+top:0;
+
+z-index:100;
+
+
+}
+
+
+
+.logo{
+
+font-size:28px;
+
+font-weight:800;
+
+color:var(--dark);
+
+}
+
+
+
+nav ul{
+
+display:flex;
+
+gap:25px;
+
+list-style:none;
+
+}
+
+
+
+nav ul a{
+
+text-decoration:none;
+
+color:#355d3a;
+
+font-weight:600;
+
+padding:10px 15px;
+
+border-radius:20px;
+
+transition:.3s;
+
+}
+
+
+
+nav ul a:hover,
+.active{
+
+background:#5cb35f;
+
+color:white;
+
+}
+
+
+
+
+/* MAIN */
+
+
+.container{
+
+
+width:90%;
+
+max-width:900px;
+
+margin:45px auto;
+
+flex:1;
+
+
+}
+
+
+
+
+.card{
+
+
+background:rgba(255,255,255,.92);
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:
+
+0 20px 45px rgba(0,0,0,.25);
+
+
+backdrop-filter:blur(12px);
+
+}
+
+
+
+h1{
+
+font-size:36px;
+
+color:var(--dark);
+
+margin-bottom:12px;
+
+}
+
+
+
+.subtitle{
+
+color:#557559;
+
+font-size:17px;
+
+margin-bottom:30px;
+
+}
+
+
+
+
+/* INPUT */
+
+
+label{
+
+display:block;
+
+font-weight:700;
+
+color:var(--dark);
+
+margin-top:20px;
+
+}
+
+
+
+select{
+
+
+width:100%;
+
+padding:15px;
+
+margin-top:8px;
+
+border-radius:14px;
+
+border:1px solid #b7d8bb;
+
+font-size:16px;
+
+outline:none;
+
+
+}
+
+
+
+select:focus{
+
+border-color:#5cb35f;
+
+box-shadow:0 0 0 4px rgba(92,179,95,.15);
+
+}
+
+
+
+
+/* BUTTON */
+
+
+button{
+
+
+width:100%;
+
+padding:16px;
+
+margin-top:30px;
+
+border:none;
+
+border-radius:16px;
+
+
+background:
+
+linear-gradient(
+135deg,
+#5cb35f,
+#1f4d2b
+);
+
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+
+button:hover{
+
+transform:translateY(-3px);
+
+}
+
+
+
+
+/* RESULT */
+
+
+.result{
+
+
+display:none;
+
+margin-top:30px;
+
+padding:25px;
+
+background:#f1faf1;
+
+border-left:6px solid #5cb35f;
+
+border-radius:18px;
+
+
+}
+
+
+
+.result h3{
+
+color:var(--dark);
+
+margin-bottom:15px;
+
+}
+
+
+
+.result p{
+
+margin:10px 0;
+
+color:#355d3a;
+
+}
+
+
+
+
+/* INFO */
+
+
+.info-grid{
+
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+margin-top:25px;
+
+
+}
+
+
+
+.info-box{
+
+
+background:#f5fff5;
+
+padding:22px;
+
+border-radius:18px;
+
+border:1px solid #d5ebd5;
+
+}
+
+
+
+.info-box h4{
+
+color:var(--dark);
+
+margin-bottom:10px;
+
+}
+
+
+
+.info-box p{
+
+color:#557559;
+
+}
+
+
+
+
+/* FOOTER */
+
+
+footer{
+
+
+background:rgba(255,255,255,.85);
+
+padding:20px;
+
+text-align:center;
+
+color:#355d3a;
+
+margin-top:auto;
+
+}
+
+
+
+
+@media(max-width:800px){
+
+
+.info-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+nav{
+
+padding:0 20px;
+
+}
+
+
+nav ul{
+
+gap:8px;
+
+}
+
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+
+<nav>
+
+
+<div class="logo">
+
+🌾 AgriVision AI
+
+</div>
+
+
+
+<ul>
+
+
+<li>
+<a href="home.html">
+Home
+</a>
+</li>
+
+
+<li>
+<a href="crop.html">
+Crop Prediction
+</a>
+</li>
+
+
+<li>
+<a class="active" href="disease.html">
+Disease Detection
+</a>
+</li>
+
+
+<li>
+<a href="fertilizer.html">
+Fertilizer
+</a>
+</li>
+
+
+<li>
+<a href="profile.html">
+Profile
+</a>
+</li>
+
+
+<li>
+<a href="contact.html">
+Contact
+</a>
+</li>
+
+
+</ul>
+
+
+</nav>
+
+
+
+
+
+<!-- CONTENT -->
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+
+<h1>
+
+🌱 Crop Disease Prediction
+
+</h1>
+
+
+<p class="subtitle">
+
+AI powered disease detection and smart farming assistant
+
+</p>
+
+
+
+
+<label>
+
+Select Crop
+
+</label>
+
+
+
+<select id="crop">
+
+
+<option>Grapes 🍇</option>
+
+<option>Guava 🌿</option>
+
+<option>Vegetables 🥬</option>
+
+
+</select>
+
+
+
+
+
+
+<label>
+
+Enter Leaf Condition
+
+</label>
+
+
+
+<select id="condition">
+
+
+<option>Healthy</option>
+
+<option>Brown Spots</option>
+
+<option>Yellow Leaves</option>
+
+<option>Leaf Curl</option>
+
+<option>Black Spots</option>
+
+
+</select>
+
+
+
+
+
+
+<button onclick="analyzeDisease()">
+
+🔍 Analyze Crop Disease
+
+</button>
+
+<!-- RESULT SECTION -->
+
+<div class="result" id="result">
+
+
+<h3>
+🌾 Prediction Result
+</h3>
+
+
+<p id="disease"></p>
+
+<p id="risk"></p>
+
+
+</div>
+
+
+
+
+
+<!-- INFORMATION BOX -->
+
+
+<div class="info-grid">
+
+
+<div class="info-box">
+
+
+<h4>
+🦠 Disease Cause
+</h4>
+
+
+<p id="cause">
+
+AI will analyze crop symptoms.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="info-box">
+
+
+<h4>
+💊 Recommended Treatment
+</h4>
+
+
+<p id="treatment">
+
+AI generated treatment suggestions.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+<footer>
+
+© 2026 AgriVision AI | Smart Agriculture Intelligence System
+
+</footer>
+
+
+
+
+
+<script>
+
+
+function analyzeDisease(){
+
+
+let crop=document.getElementById("crop").value;
+
+let condition=document.getElementById("condition").value;
+
+
+let disease="";
+
+let cause="";
+
+let treatment="";
+
+let risk="";
+
+
+
+
+
+if(condition=="Healthy"){
+
+
+disease="Healthy Crop 🌿";
+
+cause="No visible disease symptoms detected. Crop condition is healthy.";
+
+treatment="Continue regular irrigation, monitoring and organic care.";
+
+risk="LOW";
+
+
+}
+
+
+
+
+
+else if(condition=="Brown Spots"){
+
+
+
+if(crop=="Grapes 🍇"){
+
+
+disease="Grape Leaf Spot Disease";
+
+cause="Fungal infection caused by high humidity and moisture.";
+
+treatment="Apply suitable fungicide and remove infected leaves.";
+
+}
+
+
+
+else if(crop=="Guava 🌿"){
+
+
+disease="Guava Leaf Spot Disease";
+
+cause="Fungal attack affecting guava leaf tissues.";
+
+treatment="Use organic fungicide and maintain field hygiene.";
+
+}
+
+
+
+else{
+
+
+disease="Vegetable Leaf Spot Disease";
+
+cause="Fungal infection due to moisture imbalance.";
+
+treatment="Apply recommended plant protection methods.";
+
+}
+
+
+risk="HIGH";
+
+
+}
+
+
+
+
+
+else if(condition=="Yellow Leaves"){
+
+
+
+disease="Nutrient Deficiency";
+
+cause="Lack of essential nutrients in soil.";
+
+treatment="Apply balanced fertilizer and improve soil quality.";
+
+risk="MEDIUM";
+
+
+}
+
+
+
+
+
+else if(condition=="Leaf Curl"){
+
+
+
+disease="Leaf Curl Virus";
+
+cause="Virus infection commonly spread by insects.";
+
+treatment="Control pests and remove affected plant parts.";
+
+risk="HIGH";
+
+
+}
+
+
+
+
+
+else{
+
+
+disease="Black Spot Disease";
+
+cause="Fungal infection causing dark spots on leaves.";
+
+treatment="Apply organic protection methods and monitor crop.";
+
+risk="MEDIUM";
+
+
+}
+
+
+
+
+
+// DISPLAY RESULT
+
+
+document.getElementById("result").style.display="block";
+
+
+
+document.getElementById("disease").innerHTML=
+
+"<b>Crop :</b> "+crop+
+"<br><b>Disease :</b> "+disease;
+
+
+
+document.getElementById("risk").innerHTML=
+
+"<b>Risk Level :</b> "+risk;
+
+
+
+document.getElementById("cause").innerHTML=
+
+cause;
+
+
+
+document.getElementById("treatment").innerHTML=
+
+treatment;
+
+
+
+}
+
+
+</script>
+
+
+
+</body>
+
+</html>
